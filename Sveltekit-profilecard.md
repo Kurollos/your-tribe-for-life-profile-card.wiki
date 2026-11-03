@@ -1,105 +1,156 @@
-# Profile Card maken met SvelteKit
+# Persoonlijk visitekaartje herontwerpen met SvelteKit en Directus
 
 ## 1. De opdracht
 
-Voor deze opdracht heb ik een Profile Card gemaakt voor de squadpage van *Your Tribe for Life*. Het doel was om een digitale visitekaart te maken waarop informatie over mijzelf duidelijk en overzichtelijk wordt weergegeven.
+Voor deze opdracht heb ik mijn persoonlijke visitekaartje opnieuw ontworpen en verder ontwikkeld met SvelteKit. Het doel is om een digitaal visitekaartje te maken waarop mijn persoonlijke informatie duidelijk en overzichtelijk wordt weergegeven.
 
-Op de Profile Card staan mijn naam, rol, introductie, vaardigheden, kwaliteiten, droom en hobby's. Ik heb de kaart vormgegeven met HTML, CSS en SvelteKit.
+Op mijn visitekaartje staan mijn naam, rol, introductie, vaardigheden, kwaliteiten, droom en hobby's. Ik wil met het ontwerp mijn persoonlijkheid laten zien door middel van kleuren, typografie, afbeeldingen en andere stijlelementen.
 
-## 2. SvelteKit voor het eerst gebruiken
+Naast het herontwerpen van mijn visitekaartje is het de bedoeling om te leren werken met een headless CMS. Hiervoor wordt Directus gebruikt om persoonlijke gegevens op te halen en binnen SvelteKit weer te geven.
 
-Ik ben begonnen met het opzetten van een nieuw SvelteKit-project. SvelteKit is een framework waarmee je websites kunt bouwen met Svelte. Het helpt om pagina's en componenten overzichtelijk op te bouwen.
+Ook is het belangrijk om dynamische stijlelementen te gebruiken en rekening te houden met de RAPPE-principes. Uiteindelijk moet het visitekaartje gekoppeld zijn aan mijn GitHub-repository en gepubliceerd worden via Netlify voor het einde van sprint 13.
 
-Ik heb hiervoor de terminal in mijn projectomgeving gebruikt en het project aangemaakt met de Svelte CLI. Ik koos voor de minimale template, zonder TypeScript, en gebruikte npm om de benodigde packages te installeren.
+## 2. Werken met SvelteKit
 
-Daarna ben ik naar de map van het SvelteKit-project gegaan. In deze map staat het bestand `package.json`. Dit bestand bevat onder andere de scripts die nodig zijn om de website te starten en te bouwen.
+Voor het bouwen van mijn visitekaartje gebruik ik SvelteKit. Dit is een framework waarmee ik websites kan ontwikkelen met behulp van Svelte-componenten.
 
-Om de website lokaal te starten, gebruikte ik:
+Ik heb mijn bestaande SvelteKit-project gebruikt en mijn visitekaartje verder ontwikkeld.
+
+Om de website lokaal te starten, gebruik ik het volgende commando:
 
 ```bash
 npm run dev -- --open
 ```
 
-Met dit commando startte de ontwikkelserver en kon ik de website in de browser bekijken. Wanneer ik mijn code aanpaste, kon ik het resultaat direct controleren.
+Hiermee start ik de ontwikkelserver en kan ik mijn website direct in de browser bekijken.
 
-## 3. De structuur van het project
+Wanneer ik wijzigingen aanbreng in mijn code, kan ik het resultaat direct controleren.
 
-Vervolgens heb ik gekeken naar de mappenstructuur van SvelteKit. Ik heb vooral gewerkt met de volgende bestanden en mappen:
+## 3. De structuur van mijn visitekaartje
 
-- `src/routes/+page.svelte`: de hoofdpagina van mijn website.
-- `src/lib/ProfileCard.svelte`: de component waarin ik mijn Profile Card heb gemaakt.
-- `static/assets/`: de map waarin ik mijn profielfoto en andere statische bestanden kan plaatsen.
+Ik heb mijn visitekaartje opgebouwd met Svelte en HTML.
 
-Door de Profile Card in een aparte component te zetten, houd ik de code overzichtelijk. De component kan vervolgens op de hoofdpagina worden gebruikt.
+De belangrijkste onderdelen zijn:
 
-In `src/routes/+page.svelte` heb ik de component geïmporteerd:
+- Een titel met Visitekaartje 2026.
+- Mijn profielfoto.
+- Mijn naam en functie.
+- Een persoonlijke introductie.
+- Mijn vaardigheden en kwaliteiten.
+- Mijn droom.
+- Mijn interesses en hobby's.
 
-```svelte
-<script>
-    import ProfileCard from '$lib/ProfileCard.svelte';
-</script>
+Ik gebruik een JavaScript-object om mijn persoonlijke gegevens overzichtelijk bij elkaar te houden.
 
-<main>
-    <ProfileCard />
-</main>
+Bijvoorbeeld:
+
+```javascript
+const profile = {
+    name: 'Kurollos Yaakoub',
+    role: 'Frontend Student',
+    introduction: 'Ik ben een 22-jarige Developer.',
+    dream: 'Ik wil graag nieuwe dingen leren.',
+    passion: 'Ik lees fantasyboeken, sport graag buiten en game graag.'
+};
 ```
 
-Hiermee laat ik de Profile Card op de hoofdpagina zien.
+Door de gegevens in een object te plaatsen, kan ik ze op verschillende plekken in mijn component gebruiken.
 
-## 4. De Profile Card opbouwen
+## 4. De vormgeving van mijn visitekaartje
 
-In `src/lib/ProfileCard.svelte` heb ik de inhoud en de vormgeving van de kaart gemaakt.
+Voor het ontwerp heb ik gekozen voor een donkerblauwe achtergrond met witte tekst en lichtblauwe accenten.
 
-Eerst heb ik met een `<script>`-blok een object met profielgegevens aangemaakt. Hierin staan onder andere mijn naam, rol, introductie, droom, passie en vaardigheden.
+Ik heb deze kleuren gekozen omdat ik een rustig en duidelijk ontwerp wil maken dat bij mijn persoonlijke voorkeuren past.
 
-```svelte
-<script>
-    const profile = {
-        name: 'Kurollos Yaakoub',
-        role: 'Frontend Student',
-        introduction: 'Ik ben een 22-jarige Developer.',
-        skills: [
-            'Frontend Design',
-            'Samenwerking',
-            'Oplettend',
-            'Rustig'
-        ]
-    };
-</script>
-```
+Met CSS heb ik verschillende onderdelen vormgegeven:
 
-Door de gegevens in een object te zetten, kan ik ze op verschillende plekken in de component gebruiken. Dit voorkomt dat ik dezelfde informatie steeds opnieuw hoef te typen.
-
-Daarna heb ik HTML gebruikt om de structuur van de kaart op te bouwen. Met elementen zoals `<article>`, `<h2>`, `<p>`, `<img>` en `<ul>` heb ik de inhoud ingedeeld.
-
-Voor de vaardigheden heb ik een Svelte `{#each}`-blok gebruikt. Hiermee kan ik alle vaardigheden uit de array weergeven zonder voor elke vaardigheid dezelfde HTML handmatig te schrijven.
-
-```svelte
-<ul>
-    {#each profile.skills as skill}
-        <li>{skill}</li>
-    {/each}
-</ul>
-```
-
-## 5. De vormgeving met CSS
-
-Vervolgens heb ik CSS toegevoegd om de Profile Card vorm te geven. Ik heb gekozen voor een donkerblauwe achtergrond met witte tekst en lichtblauwe accenten.
-
-Met CSS heb ik onder andere het volgende aangepast:
-
-- De achtergrondkleur en tekstkleur.
+- De achtergrondkleur van de kaart.
+- De tekstkleuren en accentkleuren.
 - De breedte en binnenruimte van de kaart.
-- De schaduw en rand van de kaart.
-- De grootte en uitsnede van de profielfoto.
-- De afstand tussen de foto en de tekst.
-- De vormgeving van de vaardigheden.
+- De afgeronde hoeken en schaduw.
+- De grootte en uitsnede van mijn profielfoto.
+- De afstand tussen de verschillende onderdelen.
 
-Ik heb ook Flexbox gebruikt om de profielfoto en de tekst naast elkaar te plaatsen.
+Ik gebruik Flexbox om de profielfoto en de tekst naast elkaar te plaatsen.
 
-## 6. Responsive design
+## 5. Directus als headless CMS
 
-Ik heb een media query gebruikt om de kaart aan te passen voor kleinere schermen.
+Voor deze opdracht moet ik leren hoe ik Directus kan combineren met SvelteKit.
+
+Directus is een headless CMS waarmee gegevens centraal kunnen worden opgeslagen en beheerd. Via de API kan SvelteKit deze gegevens ophalen.
+
+Binnen SvelteKit kan ik hiervoor het bestand `+page.server.js` gebruiken.
+
+Een voorbeeld van het ophalen van gegevens:
+
+```javascript
+export async function load() {
+    const response = await fetch(
+        'https://fdnd.directus.app/items/person?limit=5'
+    );
+
+    if (!response.ok) {
+        throw new Error('Directus gegevens ophalen mislukt');
+    }
+
+    const result = await response.json();
+
+    return {
+        persons: result.data
+    };
+}
+```
+
+De opgehaalde gegevens kunnen vervolgens via `data` in `+page.svelte` worden gebruikt.
+
+Het is de bedoeling om mijn persoonlijke gegevens uiteindelijk vanuit Directus op te halen in plaats van deze rechtstreeks in mijn component te schrijven.
+
+### Probleem met mijn persoonlijke gegevens
+
+Tijdens het controleren van de Directus API heb ik ontdekt dat mijn persoonlijke profiel niet voorkomt in de collectie `person`.
+
+Ik heb gecontroleerd of de API bereikbaar is en of er andere personen in de collectie staan. De API geeft gegevens terug, maar mijn eigen profiel ontbreekt.
+
+Hierdoor kan ik mijn persoonlijke gegevens momenteel niet rechtstreeks vanuit deze collectie ophalen.
+
+Ik moet dit probleem met mijn docent bespreken om te achterhalen of mijn profiel aan de collectie kan worden toegevoegd of dat ik een andere collectie moet gebruiken.
+
+## 6. Dynamische stijlelementen
+
+Een belangrijk onderdeel van deze opdracht is het dynamisch inzetten van stijlelementen.
+
+Dit betekent dat niet alleen de persoonlijke informatie vanuit Directus kan worden opgehaald, maar dat ook bepaalde onderdelen van de vormgeving door gegevens uit Directus kunnen worden bepaald.
+
+Denk bijvoorbeeld aan:
+
+- De achtergrondkleur van mijn visitekaartje.
+- De tekstkleur.
+- De accentkleur.
+- Andere visuele eigenschappen.
+
+Een voorbeeld van dynamische styling in Svelte:
+
+```svelte
+<article
+    class="rect-card"
+    style:background-color={profile.background_color}
+    style:color={profile.text_color}
+>
+    <!-- Inhoud van mijn visitekaartje -->
+</article>
+```
+
+Hierbij worden de kleuren bepaald door de gegevens die in `profile` staan.
+
+Deze gegevens moeten uiteindelijk vanuit Directus worden opgehaald.
+
+## 7. Responsive design
+
+Ik wil ervoor zorgen dat mijn visitekaartje goed werkt op verschillende schermformaten.
+
+Daarom gebruik ik CSS-mediaqueries om de indeling aan te passen voor kleinere schermen.
+
+Een voorbeeld:
 
 ```css
 @media (max-width: 600px) {
@@ -114,29 +165,63 @@ Ik heb een media query gebruikt om de kaart aan te passen voor kleinere schermen
 }
 ```
 
-Wanneer het scherm maximaal 600 pixels breed is, komen de foto en de tekst onder elkaar te staan. Ook wordt de profielfoto kleiner. Hierdoor past de kaart beter op een mobiel scherm.
+Wanneer het scherm maximaal 600 pixels breed is, worden de profielfoto en tekst onder elkaar geplaatst.
 
-## 7. Testen en controleren
+Hierdoor blijft mijn visitekaartje overzichtelijk op mobiele telefoons.
 
-Tijdens het maken heb ik de website lokaal geopend en gecontroleerd of de Profile Card correct werd weergegeven. Ik heb wijzigingen aangebracht en het resultaat opnieuw bekeken.
+## 8. De RAPPE-principes
 
-Daarnaast heb ik Lighthouse gebruikt om de website te testen op onder andere performance, toegankelijkheid, best practices en SEO.
+Tijdens het ontwikkelen houd ik rekening met de RAPPE-principes.
 
-Bij een eerdere meting waren de scores voor performance en toegankelijkheid aandachtspunten. Ik heb daarom onder andere de paginatitel, alternatieve tekst voor de profielfoto en de productieversie van de website gecontroleerd.
+Ik gebruik deze principes om ervoor te zorgen dat mijn visitekaartje niet alleen visueel aantrekkelijk is, maar ook goed werkt.
 
-Ik heb ook de productieversie getest met:
+- **Responsive:** mijn visitekaartje moet op mobiel, tablet en desktop goed worden weergegeven.
+- **Accessible:** de inhoud moet toegankelijk en goed leesbaar zijn. Ik gebruik bijvoorbeeld alternatieve teksten voor afbeeldingen.
+- **Progressive Enhancement:** de belangrijkste inhoud moet waar mogelijk ook zonder JavaScript beschikbaar blijven.
+- **Performance:** ik let op de laadtijd en probeer onnodige code en grote afbeeldingen te vermijden.
+- **Privacy:** ik ga zorgvuldig om met persoonlijke gegevens die op mijn visitekaartje worden weergegeven.
+
+## 9. Testen en controleren
+
+Tijdens het ontwikkelen controleer ik mijn website regelmatig in de browser.
+
+Ik test onder andere:
+
+- Of mijn visitekaartje correct wordt weergegeven.
+- Of de profielfoto goed wordt geladen.
+- Of de informatie goed leesbaar is.
+- Of de kaart op mobiele schermen goed wordt weergegeven.
+- Of de Directus-gegevens correct worden opgehaald zodra de koppeling beschikbaar is.
+
+Daarnaast gebruik ik Lighthouse om mijn website te controleren op performance, toegankelijkheid, best practices en SEO.
+
+Ik gebruik ook de volgende commando's om mijn project te controleren:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Hiermee kon ik controleren of het project correct werd gebouwd en hoe de website presteerde buiten de ontwikkelserver.
+Hiermee kan ik controleren of mijn project correct wordt gebouwd en hoe de productieversie werkt.
 
-## 8. Wat heb ik geleerd?
+## 10. GitHub en Netlify
 
-Door deze opdracht heb ik voor het eerst met SvelteKit gewerkt. Ik heb geleerd hoe ik een project opzet, een component maak en die component op een pagina gebruik.
+Tijdens deze opdracht gebruik ik GitHub om mijn code te beheren en mijn voortgang bij te houden.
 
-Ook heb ik geleerd hoe ik gegevens in een JavaScript-object kan opslaan, hoe ik met `{#each}` meerdere elementen kan weergeven en hoe ik met CSS een responsive ontwerp maak.
+Ik werk met GitHub Issues om mijn werkzaamheden op te delen in kleinere taken. Hierdoor kan ik mijn planning beter bewaken en laten zien welke onderdelen ik heb uitgevoerd.
 
-Tot slot heb ik ervaring opgedaan met het testen van mijn website en het bekijken van Lighthouse-resultaten. Hierdoor begrijp ik beter dat het maken van een website niet alleen gaat om de vormgeving, maar ook om de structuur, toegankelijkheid, performance en werking op verschillende schermformaten.
+Wanneer mijn visitekaartje klaar is, koppel ik mijn GitHub-repository aan Netlify.
+
+Via Netlify publiceer ik mijn website online, zodat anderen mijn visitekaartje kunnen bekijken.
+
+## 11. Wat heb ik geleerd?
+
+Door deze opdracht leer ik hoe ik een persoonlijk visitekaartje kan herontwerpen en verder ontwikkelen met SvelteKit.
+
+Ik heb gewerkt met componenten, JavaScript-objecten, HTML en CSS. Ook heb ik geleerd hoe ik een responsive ontwerp kan maken en hoe ik mijn code kan testen met Lighthouse.
+
+Daarnaast leer ik hoe een headless CMS zoals Directus werkt en hoe ik gegevens via een API kan ophalen.
+
+Een belangrijk aandachtspunt is dat mijn persoonlijke profiel momenteel niet in de gebruikte Directus-collectie staat. Dit moet ik met mijn docent bespreken voordat ik mijn eigen gegevens volledig dynamisch kan koppelen.
+
+Uiteindelijk wil ik een persoonlijk visitekaartje opleveren waarin mijn persoonlijke gegevens en stijlelementen dynamisch worden gebruikt en dat gepubliceerd is via Netlify.
